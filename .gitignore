@@ -17,6 +17,9 @@ coverage/
 # Logs
 *.log
 
+# Packed tarballs
+.pack/
+
 # OS
 .DS_Store
 Thumbs.db
