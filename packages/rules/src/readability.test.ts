@@ -1,9 +1,25 @@
 import { describe, expect, it } from "vitest";
 import type { ParsedDocument } from "@contentpilot/core";
-import { contentLengthRule, fleschRule, longSentenceRule, passiveVoiceRule, transitionWordsRule } from "./readability.js";
+import {
+  contentLengthRule,
+  fleschRule,
+  longSentenceRule,
+  passiveVoiceRule,
+  transitionWordsRule,
+} from "./readability.js";
 
 function doc(text: string): ParsedDocument {
-  return { format: "html", raw: "", text, meta: {}, headings: [], links: [], images: [], jsonLd: [], hash: "0" };
+  return {
+    format: "html",
+    raw: "",
+    text,
+    meta: {},
+    headings: [],
+    links: [],
+    images: [],
+    jsonLd: [],
+    hash: "0",
+  };
 }
 
 describe("contentLengthRule", () => {
@@ -20,7 +36,10 @@ describe("contentLengthRule", () => {
 
 describe("fleschRule", () => {
   it("passes with easy text", () => {
-    const r = fleschRule.analyze({ document: doc("The cat sat on the mat. It was happy. The dog ran."), options: {} });
+    const r = fleschRule.analyze({
+      document: doc("The cat sat on the mat. It was happy. The dog ran."),
+      options: {},
+    });
     expect(r).toHaveLength(0);
   });
 
@@ -37,7 +56,10 @@ describe("fleschRule", () => {
 
 describe("passiveVoiceRule", () => {
   it("passes with active voice", () => {
-    const r = passiveVoiceRule.analyze({ document: doc("The cat sat. The dog ran. The bird sang."), options: {} });
+    const r = passiveVoiceRule.analyze({
+      document: doc("The cat sat. The dog ran. The bird sang."),
+      options: {},
+    });
     expect(r).toHaveLength(0);
   });
 });
@@ -45,7 +67,9 @@ describe("passiveVoiceRule", () => {
 describe("transitionWordsRule", () => {
   it("fails without transitions", () => {
     const r = transitionWordsRule.analyze({
-      document: doc("The cat sat. The dog ran. The bird sang. The fish swam. The cow jumped. The pig ate."),
+      document: doc(
+        "The cat sat. The dog ran. The bird sang. The fish swam. The cow jumped. The pig ate.",
+      ),
       options: {},
     });
     expect(r).toHaveLength(1);
@@ -53,7 +77,9 @@ describe("transitionWordsRule", () => {
 
   it("passes with transitions", () => {
     const r = transitionWordsRule.analyze({
-      document: doc("However it rained. Therefore we stayed. Meanwhile the cat napped. Finally we left. Consequently we arrived late."),
+      document: doc(
+        "However it rained. Therefore we stayed. Meanwhile the cat napped. Finally we left. Consequently we arrived late.",
+      ),
       options: {},
     });
     expect(r).toHaveLength(0);
@@ -62,7 +88,10 @@ describe("transitionWordsRule", () => {
 
 describe("longSentenceRule", () => {
   it("passes without long sentences", () => {
-    const r = longSentenceRule.analyze({ document: doc("Short is best. Keep it tight."), options: {} });
+    const r = longSentenceRule.analyze({
+      document: doc("Short is best. Keep it tight."),
+      options: {},
+    });
     expect(r).toHaveLength(0);
   });
 });

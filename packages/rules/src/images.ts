@@ -76,7 +76,7 @@ export const lazyLoadingRule: Rule = defineRule({
   severity: "info",
   meta: {
     title: "Lazy loading",
-    description: "Below-the-fold images should use loading=\"lazy\".",
+    description: 'Below-the-fold images should use loading="lazy".',
   },
   analyze({ document }): RuleResult[] {
     return document.images

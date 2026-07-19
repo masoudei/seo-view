@@ -50,7 +50,13 @@ describe("singleH1Rule", () => {
 describe("headingHierarchyRule", () => {
   it("passes with sequential levels", () => {
     const r = headingHierarchyRule.analyze({
-      document: doc({ headings: [{ level: 1, text: "A" }, { level: 2, text: "B" }, { level: 2, text: "C" }] }),
+      document: doc({
+        headings: [
+          { level: 1, text: "A" },
+          { level: 2, text: "B" },
+          { level: 2, text: "C" },
+        ],
+      }),
       options: {},
     });
     expect(r).toHaveLength(0);
@@ -58,7 +64,12 @@ describe("headingHierarchyRule", () => {
 
   it("fails when skipping levels", () => {
     const r = headingHierarchyRule.analyze({
-      document: doc({ headings: [{ level: 1, text: "A" }, { level: 3, text: "C" }] }),
+      document: doc({
+        headings: [
+          { level: 1, text: "A" },
+          { level: 3, text: "C" },
+        ],
+      }),
       options: {},
     });
     expect(r).toHaveLength(1);

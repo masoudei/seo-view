@@ -47,14 +47,13 @@ export function keywordDensity(text: string, keyword: string): number {
   return (hits * kwWords.length) / all.length;
 }
 
-const PASSIVE = /\b(?:am|is|are|was|were|be|been|being)\b\s+\w+(?:ed|en)\b/gi;
-const PASSIVE_IRREGULAR = /\b(?:am|is|are|was|were|be|been|being)\b\s+(?:taken|known|shown|thrown|written|broken|driven|given|spoken|forgotten)\b/gi;
+const PASSIVE_RE =
+  /(?:am|is|are|was|were|be|been|being)\b\s+(?:\w+(?:ed|en)|taken|known|shown|thrown|written|broken|driven|given|spoken|forgotten)\b/gi;
 
 export function passiveSentenceRatio(text: string): number {
   const s = sentences(text);
   if (s.length === 0) return 0;
-  const passiveRe = /(?:am|is|are|was|were|be|been|being)\b\s+(?:\w+(?:ed|en)|taken|known|shown|thrown|written|broken|driven|given|spoken|forgotten)\b/gi;
-  const passive = s.filter((sentence) => passiveRe.test(sentence)).length;
+  const passive = s.filter((sentence) => PASSIVE_RE.test(sentence)).length;
   return passive / s.length;
 }
 

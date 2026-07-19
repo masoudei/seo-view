@@ -341,17 +341,17 @@ Rules:
 
 Types:
 
-| Type       | Usage                              |
-|------------|------------------------------------|
-| `feat`     | New feature                        |
-| `fix`      | Bug fix                            |
+| Type       | Usage                                 |
+| ---------- | ------------------------------------- |
+| `feat`     | New feature                           |
+| `fix`      | Bug fix                               |
 | `refactor` | Code restructure (no behavior change) |
-| `docs`     | Documentation changes              |
-| `test`     | Adding or fixing tests             |
-| `build`    | Build system, CI, dependencies     |
-| `chore`    | Tooling, config, maintenance       |
-| `perf`     | Performance improvement            |
-| `style`    | Formatting (no logic change)       |
+| `docs`     | Documentation changes                 |
+| `test`     | Adding or fixing tests                |
+| `build`    | Build system, CI, dependencies        |
+| `chore`    | Tooling, config, maintenance          |
+| `perf`     | Performance improvement               |
+| `style`    | Formatting (no logic change)          |
 
 Scopes: core, parser, rules, engine, ai, ui, nuxt, next
 
@@ -360,7 +360,7 @@ Rules:
 - Atomic commits: each commit is one logical change.
 - Subject is lowercase, imperative, no period.
 - Maximum 72 characters for subject.
-- Body explains *what* and *why*, not *how*.
+- Body explains _what_ and _why_, not _how_.
 - Never use `-m` for multi-line commits — write full message.
 
 ---

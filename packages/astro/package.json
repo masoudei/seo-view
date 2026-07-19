@@ -1,0 +1,51 @@
+{
+  "name": "@contentpilot/astro",
+  "version": "0.0.0",
+  "description": "Astro integration for ContentPilot",
+  "type": "module",
+  "license": "MIT",
+  "author": "Masoudei <masoudei@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masoudei/seo-view.git",
+    "directory": "packages/astro"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./Sidebar.astro": "./components/Sidebar.astro",
+    "./ScoreRing.astro": "./components/ScoreRing.astro",
+    "./IssueList.astro": "./components/IssueList.astro"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "components"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@contentpilot/core": "workspace:*",
+    "@contentpilot/engine": "workspace:*",
+    "@contentpilot/parser": "workspace:*",
+    "@contentpilot/rules": "workspace:*",
+    "@contentpilot/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "astro": ">=4.0.0"
+  },
+  "devDependencies": {
+    "astro": "^7.1.1",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.3"
+  }
+}

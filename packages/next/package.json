@@ -1,0 +1,54 @@
+{
+  "name": "@contentpilot/next",
+  "version": "0.0.0",
+  "description": "Next.js integration for ContentPilot",
+  "type": "module",
+  "license": "MIT",
+  "author": "Masoudei <masoudei@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masoudei/seo-view.git",
+    "directory": "packages/next"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components.d.ts",
+      "import": "./dist/components.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@contentpilot/core": "workspace:*",
+    "@contentpilot/engine": "workspace:*",
+    "@contentpilot/parser": "workspace:*",
+    "@contentpilot/rules": "workspace:*",
+    "@contentpilot/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "next": ">=14.0.0",
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "next": "^16.2.10",
+    "react": "^19.2.7",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.3"
+  }
+}

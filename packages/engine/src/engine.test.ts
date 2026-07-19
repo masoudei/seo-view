@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ParsedDocument, Rule } from "@contentpilot/core";
 import { defineRule } from "@contentpilot/core";
 import { createEngine } from "./engine.js";
-import { clampScore, isScored, overallScore, scoreByCategory } from "./scoring.js";
+import { clampScore, isScored, overallScore } from "./scoring.js";
 
 const passRule: Rule = defineRule({
   id: "test/pass",
@@ -23,7 +23,15 @@ const failRule: Rule = defineRule({
 });
 
 const doc: ParsedDocument = {
-  format: "html", raw: "", text: "hello", meta: {}, headings: [], links: [], images: [], jsonLd: [], hash: "abc",
+  format: "html",
+  raw: "",
+  text: "hello",
+  meta: {},
+  headings: [],
+  links: [],
+  images: [],
+  jsonLd: [],
+  hash: "abc",
 };
 
 describe("createEngine", () => {
@@ -40,12 +48,16 @@ describe("createEngine", () => {
   });
 
   it("supports rule-level severity override", () => {
-    const report = createEngine([failRule]).analyze(doc, { rules: { "test/fail": { severity: "info" } } });
+    const report = createEngine([failRule]).analyze(doc, {
+      rules: { "test/fail": { severity: "info" } },
+    });
     expect(report.results[0]?.severity).toBe("info");
   });
 
   it("supports disabling a rule", () => {
-    const report = createEngine([failRule]).analyze(doc, { rules: { "test/fail": { enabled: false } } });
+    const report = createEngine([failRule]).analyze(doc, {
+      rules: { "test/fail": { enabled: false } },
+    });
     expect(report.results).toHaveLength(0);
   });
 

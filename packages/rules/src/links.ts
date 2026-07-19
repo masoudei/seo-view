@@ -30,7 +30,7 @@ export const descriptiveAnchorRule: Rule = defineRule({
   severity: "warning",
   meta: {
     title: "Descriptive anchor text",
-    description: "Avoid generic anchors like \"click here\" or \"read more\".",
+    description: 'Avoid generic anchors like "click here" or "read more".',
   },
   analyze({ document }): RuleResult[] {
     const generic = new Set(["click here", "read more", "here", "this", "link", "more"]);
@@ -77,7 +77,7 @@ export const externalNoopenerRule: Rule = defineRule({
   severity: "info",
   meta: {
     title: "External link rel",
-    description: "External links opening new tabs should use rel=\"noopener\".",
+    description: 'External links opening new tabs should use rel="noopener".',
   },
   analyze({ document }): RuleResult[] {
     return document.links

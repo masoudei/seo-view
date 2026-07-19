@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import type { AiProvider } from "@contentpilot/core";
 import { AiRegistry } from "./registry.js";
 import { offlineProvider } from "./offline-provider.js";
 
@@ -30,7 +29,15 @@ describe("offlineProvider", () => {
   it("suggests fixes from rule results", async () => {
     const suggestions = await offlineProvider.suggest({
       text: "hello",
-      results: [{ ruleId: "test/r", category: "seo", severity: "warning", message: "Fix me", scoreDelta: -5 }],
+      results: [
+        {
+          ruleId: "test/r",
+          category: "seo",
+          severity: "warning",
+          message: "Fix me",
+          scoreDelta: -5,
+        },
+      ],
     });
     expect(suggestions).toHaveLength(1);
     expect(suggestions[0]?.ruleId).toBe("test/r");

@@ -1,0 +1,44 @@
+---
+import { computeScoreRing, TOKENS } from "@contentpilot/ui";
+
+interface Props {
+  score: number;
+  size?: number;
+  strokeWidth?: number;
+}
+
+const { score, size = 120, strokeWidth = 8 } = Astro.props;
+const v = computeScoreRing(score, size, strokeWidth);
+const cx = size / 2;
+const cy = size / 2;
+---
+
+<div style={`display:flex;flex-direction:column;align-items:center;gap:${TOKENS.spacing.sm}`}>
+  <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <circle cx={cx} cy={cy} r={v.radius} fill="none" stroke="#e5e7eb" stroke-width={strokeWidth} />
+    <circle
+      cx={cx}
+      cy={cy}
+      r={v.radius}
+      fill="none"
+      stroke={v.color}
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-dasharray={v.circumference}
+      stroke-dashoffset={v.offset}
+      transform={`rotate(-90 ${cx} ${cy})`}
+      style="transition:stroke-dashoffset 0.5s ease"
+    />
+    <text
+      x={cx}
+      y={cy}
+      text-anchor="middle"
+      dominant-baseline="central"
+      fill="#111827"
+      font-size={size > 80 ? 24 : 16}
+      font-weight="700"
+      font-family={TOKENS.font}
+    >{v.score}</text>
+  </svg>
+  <span style={`font-size:${TOKENS.fontSize.sm};font-weight:500`}>{v.label}</span>
+</div>

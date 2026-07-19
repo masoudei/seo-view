@@ -1,0 +1,31 @@
+---
+import type { RuleResult } from "@contentpilot/core";
+import { groupBySeverity, TOKENS } from "@contentpilot/ui";
+
+interface Props {
+  results: RuleResult[];
+}
+
+const { results } = Astro.props;
+const groups = groupBySeverity(results);
+---
+
+{groups.length === 0 ? (
+  <p style={`color:${TOKENS.textSecondary};font-size:${TOKENS.fontSize.sm}`}>No issues found.</p>
+) : (
+  <div>
+    {groups.map((g) => (
+      <div style="margin-top:8px">
+        <div style={`font-size:${TOKENS.fontSize.xs};font-weight:600;color:${TOKENS.textSecondary};margin-bottom:4px`}>
+          {g.count} {g.icon.label}{g.count === 1 ? "" : "s"}
+        </div>
+        {g.results.map((r) => (
+          <div style={`display:flex;gap:${TOKENS.spacing.sm};padding:4px 0;font-size:${TOKENS.fontSize.sm};line-height:1.4`}>
+            <span style={`flex-shrink:0;width:16px;text-align:center;color:${g.icon.color}`}>{g.icon.icon}</span>
+            <span style="flex:1" title={r.ruleId}>{r.message}</span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+)}

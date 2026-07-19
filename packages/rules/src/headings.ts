@@ -17,7 +17,8 @@ export const singleH1Rule: Rule = defineRule({
         ruleId: "content/single-h1",
         category: "content",
         severity: "error",
-        message: h1.length === 0 ? "No H1 heading found." : `Found ${h1.length} H1 headings; use one.`,
+        message:
+          h1.length === 0 ? "No H1 heading found." : `Found ${h1.length} H1 headings; use one.`,
         scoreDelta: -12,
         data: { count: h1.length },
       },

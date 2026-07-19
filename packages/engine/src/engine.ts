@@ -9,8 +9,13 @@ import type {
 } from "@contentpilot/core";
 import { overallScore, scoreByCategory } from "./scoring.js";
 
-const now = (): number =>
-  typeof performance !== "undefined" ? performance.now() : Date.now();
+const now = (): number => {
+  const perf =
+    typeof globalThis !== "undefined" && typeof globalThis.performance?.now === "function"
+      ? globalThis.performance
+      : undefined;
+  return perf ? perf.now() : Date.now();
+};
 
 class ContentPilotEngine implements Engine {
   readonly rules: readonly Rule[];

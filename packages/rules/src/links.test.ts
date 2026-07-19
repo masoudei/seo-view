@@ -1,9 +1,25 @@
 import { describe, expect, it } from "vitest";
 import type { ParsedDocument } from "@contentpilot/core";
-import { descriptiveAnchorRule, emptyAnchorRule, externalNoopenerRule, internalLinksRule } from "./links.js";
+import {
+  descriptiveAnchorRule,
+  emptyAnchorRule,
+  externalNoopenerRule,
+  internalLinksRule,
+} from "./links.js";
 
 function doc(overrides: Partial<ParsedDocument> = {}): ParsedDocument {
-  return { format: "html", raw: "", text: "", meta: {}, headings: [], links: [], images: [], jsonLd: [], hash: "0", ...overrides };
+  return {
+    format: "html",
+    raw: "",
+    text: "",
+    meta: {},
+    headings: [],
+    links: [],
+    images: [],
+    jsonLd: [],
+    hash: "0",
+    ...overrides,
+  };
 }
 
 describe("internalLinksRule", () => {
@@ -52,7 +68,9 @@ describe("externalNoopenerRule", () => {
 
   it("passes when rel includes noopener", () => {
     const r = externalNoopenerRule.analyze({
-      document: doc({ links: [{ href: "https://example.com", text: "Ex", external: true, rel: "noopener" }] }),
+      document: doc({
+        links: [{ href: "https://example.com", text: "Ex", external: true, rel: "noopener" }],
+      }),
       options: {},
     });
     expect(r).toHaveLength(0);

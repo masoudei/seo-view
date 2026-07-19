@@ -3,7 +3,18 @@ import type { ParsedDocument } from "@contentpilot/core";
 import { altTextRule, emptyAltRule, imageDimensionsRule, lazyLoadingRule } from "./images.js";
 
 function doc(overrides: Partial<ParsedDocument> = {}): ParsedDocument {
-  return { format: "html", raw: "", text: "", meta: {}, headings: [], links: [], images: [], jsonLd: [], hash: "0", ...overrides };
+  return {
+    format: "html",
+    raw: "",
+    text: "",
+    meta: {},
+    headings: [],
+    links: [],
+    images: [],
+    jsonLd: [],
+    hash: "0",
+    ...overrides,
+  };
 }
 
 describe("altTextRule", () => {

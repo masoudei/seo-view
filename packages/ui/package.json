@@ -1,0 +1,39 @@
+{
+  "name": "@contentpilot/ui",
+  "version": "0.0.0",
+  "description": "Framework-agnostic UI logic and design tokens for ContentPilot",
+  "type": "module",
+  "license": "MIT",
+  "author": "Masoudei <masoudei@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masoudei/seo-view.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@contentpilot/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.3"
+  }
+}

@@ -72,16 +72,16 @@ Define your project's node types here.
 
 Common examples:
 
-| Node Type | Examples | Description |
-|-----------|----------|-------------|
-| `Service` | api, web, db | Running process or container |
-| `Module` | auth, payment, notification | Code module or package |
-| `ConfigFile` | docker-compose.yml, config.yaml | Configuration artifact |
-| `Volume` | ./data, ./logs | Persistent or mounted data |
-| `Network` | frontend, backend | Network boundary |
-| `Port` | 8080, 5432, 6379 | Network endpoint |
-| `Tool` | CLI, SDK | Development or runtime tool |
-| `Variable` | DATABASE_URL, API_KEY | Environment variable |
+| Node Type    | Examples                        | Description                  |
+| ------------ | ------------------------------- | ---------------------------- |
+| `Service`    | api, web, db                    | Running process or container |
+| `Module`     | auth, payment, notification     | Code module or package       |
+| `ConfigFile` | docker-compose.yml, config.yaml | Configuration artifact       |
+| `Volume`     | ./data, ./logs                  | Persistent or mounted data   |
+| `Network`    | frontend, backend               | Network boundary             |
+| `Port`       | 8080, 5432, 6379                | Network endpoint             |
+| `Tool`       | CLI, SDK                        | Development or runtime tool  |
+| `Variable`   | DATABASE_URL, API_KEY           | Environment variable         |
 
 ## Relationship Types
 
@@ -89,19 +89,19 @@ Define your project's relationship types here.
 
 Common examples:
 
-| Relationship | From | To | Description |
-|-------------|------|----|-------------|
-| `DEPENDS_ON` | Service | Service | One service depends on another |
-| `EXTENDS` | Dockerfile | BaseImage | Image built from a base |
-| `CONNECTS_TO` | Service | Network | Service attached to a network |
-| `MOUNTS` | Volume | Service | Volume mounted into service |
-| `CONFIGURES` | ConfigFile | Service | File defines service behavior |
-| `EXPOSES` | Service | Port | Service listens on a port |
-| `EXECUTES` | Service | Tool | Tool runs inside service |
-| `SELECTS` | Variable | ConfigFile | Var selects which config to use |
-| `ROUTES_TO` | Service | Service | Service routes traffic to another |
-| `QUERIES` | Service | Service | Service queries another for data |
-| `MANAGES` | Service | Service | Service provides admin for another |
+| Relationship  | From       | To         | Description                        |
+| ------------- | ---------- | ---------- | ---------------------------------- |
+| `DEPENDS_ON`  | Service    | Service    | One service depends on another     |
+| `EXTENDS`     | Dockerfile | BaseImage  | Image built from a base            |
+| `CONNECTS_TO` | Service    | Network    | Service attached to a network      |
+| `MOUNTS`      | Volume     | Service    | Volume mounted into service        |
+| `CONFIGURES`  | ConfigFile | Service    | File defines service behavior      |
+| `EXPOSES`     | Service    | Port       | Service listens on a port          |
+| `EXECUTES`    | Service    | Tool       | Tool runs inside service           |
+| `SELECTS`     | Variable   | ConfigFile | Var selects which config to use    |
+| `ROUTES_TO`   | Service    | Service    | Service routes traffic to another  |
+| `QUERIES`     | Service    | Service    | Service queries another for data   |
+| `MANAGES`     | Service    | Service    | Service provides admin for another |
 
 ## Graph Model File
 
@@ -416,17 +416,17 @@ Every commit must follow:
 
 Types:
 
-| Type       | Usage                              |
-|------------|------------------------------------|
-| `feat`     | New feature                        |
-| `fix`      | Bug fix                            |
+| Type       | Usage                                 |
+| ---------- | ------------------------------------- |
+| `feat`     | New feature                           |
+| `fix`      | Bug fix                               |
 | `refactor` | Code restructure (no behavior change) |
-| `docs`     | Documentation changes              |
-| `test`     | Adding or fixing tests             |
-| `build`    | Build system, CI, dependencies     |
-| `chore`    | Tooling, config, maintenance       |
-| `perf`     | Performance improvement            |
-| `style`    | Formatting (no logic change)       |
+| `docs`     | Documentation changes                 |
+| `test`     | Adding or fixing tests                |
+| `build`    | Build system, CI, dependencies        |
+| `chore`    | Tooling, config, maintenance          |
+| `perf`     | Performance improvement               |
+| `style`    | Formatting (no logic change)          |
 
 Scopes: `<project-specific-list>`
 
@@ -435,7 +435,7 @@ Rules:
 - **Atomic commits**: each commit is one logical change. Do not mix unrelated changes (e.g. a bug fix + a refactor + a docs update) in a single commit. Split into separate commits.
 - Subject is lowercase, imperative, no period.
 - Maximum 72 characters for subject.
-- Body explains *what* and *why*, not *how*.
+- Body explains _what_ and _why_, not _how_.
 - Footer for breaking changes (`BREAKING CHANGE:`) or issue refs (`Closes #123`).
 - Never use `-m` for multi-line commits — write full message.
 
@@ -473,6 +473,7 @@ When the user says "create PR" or "open PR":
      - **How** — high-level approach
      - **Checklist** — from Quality Gate below
      - **Graph Impact** — which nodes/relationships changed (if any)
+
 4. Request review from relevant maintainers if applicable
 
 ## Commit Workflow

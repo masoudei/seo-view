@@ -27,7 +27,10 @@ function doc(overrides: Partial<ParsedDocument> = {}): ParsedDocument {
 
 describe("titlePresenceRule", () => {
   it("passes when title exists", () => {
-    const r = titlePresenceRule.analyze({ document: doc({ meta: { title: "Hello" } }), options: {} });
+    const r = titlePresenceRule.analyze({
+      document: doc({ meta: { title: "Hello" } }),
+      options: {},
+    });
     expect(r).toHaveLength(0);
   });
 
