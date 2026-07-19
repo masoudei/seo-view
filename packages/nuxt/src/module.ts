@@ -70,7 +70,7 @@ export default defineNuxtPlugin({
   setup() {
     if (!import.meta.dev) return
     useNuxtApp().hook('app:created', () => {
-      import('@contentpilot/nuxt/dist/devtools').then(({ ContentPilotDevtools }) => {
+      import('@contentpilot/nuxt/devtools').then(({ ContentPilotDevtools }) => {
         const el = document.createElement('div')
         document.body.appendChild(el)
         render(h(ContentPilotDevtools), el)

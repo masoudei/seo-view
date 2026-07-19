@@ -21,6 +21,10 @@
     "./composable": {
       "types": "./dist/composable.d.ts",
       "import": "./dist/composable.mjs"
+    },
+    "./devtools": {
+      "types": "./dist/devtools.d.ts",
+      "import": "./dist/devtools.mjs"
     }
   },
   "main": "./dist/module.mjs",
