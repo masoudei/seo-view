@@ -1,3 +1,4 @@
+import { defineEventHandler, getQuery, setHeader } from "h3";
 import { createEngine } from "@contentpilot/engine";
 import { allRules } from "@contentpilot/rules";
 import { parse } from "@contentpilot/parser";

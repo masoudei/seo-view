@@ -1,3 +1,5 @@
+import { defineEventHandler, setHeader } from "h3";
+
 export default defineEventHandler(async (event) => {
   const SRC = `<!DOCTYPE html>
 <html lang="en">
