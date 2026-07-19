@@ -53,11 +53,11 @@ export default defineNuxtModule<ContentPilotModuleOptions>({
     if (options.devtools) {
       addServerHandler({
         route: "/__contentpilot/report",
-        handler: resolver.resolve("../src/runtime/server/routes/__contentpilot/report.get.ts"),
+        handler: resolver.resolve("../src/runtime/server/routes/__contentpilot/report.get.mjs"),
       });
       addServerHandler({
         route: "/__contentpilot/devtools",
-        handler: resolver.resolve("../src/runtime/server/routes/__contentpilot/devtools.get.ts"),
+        handler: resolver.resolve("../src/runtime/server/routes/__contentpilot/devtools.get.mjs"),
       });
     }
 
