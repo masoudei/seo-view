@@ -27,6 +27,10 @@ export default [
         clearTimeout: "readonly",
         fetch: "readonly",
         console: "readonly",
+        defineEventHandler: "readonly",
+        setHeader: "readonly",
+        getQuery: "readonly",
+        useLogger: "readonly",
       },
     },
     plugins: {

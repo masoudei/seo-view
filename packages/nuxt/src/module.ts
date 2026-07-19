@@ -1,10 +1,10 @@
 import {
   addComponent,
   addImports,
-  addPlugin,
-  addTemplate,
+  addServerHandler,
   createResolver,
   defineNuxtModule,
+  useLogger,
 } from "@nuxt/kit";
 export { useContentPilot } from "./composable.js";
 
@@ -13,16 +13,10 @@ export interface ContentPilotModuleOptions {
   components?: boolean;
   /** Prefix for registered component names. Default: "ContentPilot". */
   prefix?: string;
-  /** Auto-mount DevTools overlay in dev mode. Default: true. */
+  /** Register Nuxt DevTools custom tab. Default: true. */
   devtools?: boolean;
 }
 
-/**
- * Nuxt module (Nuxt 3 & 4). Registers the `useContentPilot` composable and
- * ScoreRing / IssueList / SuggestionsPanel / Sidebar / ContentPilotDevtools
- * components. All heavy lifting lives in the framework-neutral packages;
- * this is a thin adapter.
- */
 export default defineNuxtModule<ContentPilotModuleOptions>({
   meta: {
     name: "@contentpilot/nuxt",
@@ -34,7 +28,7 @@ export default defineNuxtModule<ContentPilotModuleOptions>({
     prefix: "ContentPilot",
     devtools: true,
   },
-  setup(options: ContentPilotModuleOptions) {
+  async setup(options: ContentPilotModuleOptions, nuxt: Record<string, unknown>) {
     const resolver = createResolver(import.meta.url);
     const from = resolver.resolve("./components");
 
@@ -55,32 +49,43 @@ export default defineNuxtModule<ContentPilotModuleOptions>({
       });
     }
 
-    // Auto-mount devtools in dev mode (client-only plugin)
+    // ── Server routes for DevTools API & UI ──
     if (options.devtools) {
-      const { dst } = addTemplate({
-        filename: "contentpilot-devtools.mjs",
-        getContents: () =>
-          `
-import { defineNuxtPlugin, useNuxtApp } from '#app'
-import { h, render } from 'vue'
-
-export default defineNuxtPlugin({
-  name: 'contentpilot-devtools',
-  enforce: 'post',
-  setup() {
-    if (!import.meta.dev) return
-    useNuxtApp().hook('app:created', () => {
-      import('@contentpilot/nuxt/devtools').then(({ ContentPilotDevtools }) => {
-        const el = document.createElement('div')
-        document.body.appendChild(el)
-        render(h(ContentPilotDevtools), el)
-      })
-    })
-  }
-})
-`.trim(),
+      addServerHandler({
+        route: "/__contentpilot/report",
+        handler: resolver.resolve("./runtime/server/routes/__contentpilot/report.get.ts"),
       });
-      addPlugin({ src: dst, mode: "client" });
+      addServerHandler({
+        route: "/__contentpilot/devtools",
+        handler: resolver.resolve("./runtime/server/routes/__contentpilot/devtools.get.ts"),
+      });
+    }
+
+    // ── Nuxt DevTools custom tab ──
+    if (options.devtools) {
+      try {
+        const { addCustomTab } = await import("@nuxt/devtools-kit");
+        const logger = useLogger("@contentpilot/nuxt");
+
+        addCustomTab(
+          {
+            name: "contentpilot",
+            title: "ContentPilot",
+            icon: "carbon:idea",
+            category: "modules",
+            view: {
+              type: "iframe",
+              src: "/__contentpilot/devtools",
+              persistent: false,
+            },
+          },
+          nuxt,
+        );
+
+        logger.info("ContentPilot DevTools tab registered");
+      } catch {
+        // @nuxt/devtools-kit is optional; silently skip if missing
+      }
     }
   },
 });

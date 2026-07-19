@@ -30,7 +30,8 @@
   "main": "./dist/module.mjs",
   "types": "./dist/module.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "src/runtime"
   ],
   "sideEffects": false,
   "scripts": {
@@ -49,6 +50,7 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@nuxt/devtools-kit": "4.0.0-alpha.7",
     "@nuxt/kit": "^4.5.0",
     "tsup": "^8.3.0",
     "typescript": "^5.6.3",
