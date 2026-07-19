@@ -17,6 +17,10 @@
     ".": {
       "types": "./dist/module.d.ts",
       "import": "./dist/module.mjs"
+    },
+    "./composable": {
+      "types": "./dist/composable.d.ts",
+      "import": "./dist/composable.mjs"
     }
   },
   "main": "./dist/module.mjs",

@@ -1,4 +1,5 @@
 import { addComponent, addImports, createResolver, defineNuxtModule } from "@nuxt/kit";
+export { useContentPilot } from "./composable.js";
 
 export interface ContentPilotModuleOptions {
   /** Auto-register the sidebar components globally. Default: true. */
