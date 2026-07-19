@@ -16,6 +16,18 @@ export default [
         ecmaVersion: "latest",
         sourceType: "module",
       },
+      globals: {
+        navigator: "readonly",
+        document: "readonly",
+        MouseEvent: "readonly",
+        HTMLElement: "readonly",
+        window: "readonly",
+        performance: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly",
+        fetch: "readonly",
+        console: "readonly",
+      },
     },
     plugins: {
       "@typescript-eslint": tseslint,

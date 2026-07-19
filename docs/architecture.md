@@ -33,12 +33,12 @@ Each package has a single responsibility:
 
 Adapters map the framework-neutral packages onto a specific framework. They stay thin: all analysis logic comes from core/parser/rules/engine; the adapter only adds reactivity, component rendering, and framework config.
 
-| Package | Framework | What it provides |
-|---------|-----------|------------------|
-| `@contentpilot/ui` | any | Score ring math, issue grouping, severity icons, design tokens (zero-dep, pure TS) |
-| `@contentpilot/nuxt` | Nuxt 3/4 | Nuxt module (auto-registers `ContentPilot*` components), Vue components, `useContentPilot` composable |
-| `@contentpilot/next` | Next.js 14/16 | `analyzeContent()` (server), React components, `withContentPilot()` config wrapper |
-| `@contentpilot/astro` | Astro 4/7 | `astro:config:setup` integration, `analyzeContent()` (build-time), server-rendered `.astro` components |
+| Package               | Framework     | What it provides                                                                                       |
+| --------------------- | ------------- | ------------------------------------------------------------------------------------------------------ |
+| `@contentpilot/ui`    | any           | Score ring math, issue grouping, severity icons, design tokens (zero-dep, pure TS)                     |
+| `@contentpilot/nuxt`  | Nuxt 3/4      | Nuxt module (auto-registers `ContentPilot*` components), Vue components, `useContentPilot` composable  |
+| `@contentpilot/next`  | Next.js 14/16 | `analyzeContent()` (server), React components, `withContentPilot()` config wrapper                     |
+| `@contentpilot/astro` | Astro 4/7     | `astro:config:setup` integration, `analyzeContent()` (build-time), server-rendered `.astro` components |
 
 ## Usage
 
@@ -69,4 +69,3 @@ import { Sidebar } from "@contentpilot/next/components";
 const report = analyzeContent(markdown, "markdown");
 export default () => <Sidebar report={report} />;
 ```
-
