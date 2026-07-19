@@ -1,5 +1,5 @@
-import type { Category, CategoryScore, RuleResult, Severity } from "@contentpilot/core";
-import { CATEGORIES } from "@contentpilot/core";
+import type { Category, CategoryScore, RuleResult, Severity } from "@seopilot/core";
+import { CATEGORIES } from "@seopilot/core";
 
 /**
  * Category weights for the overall score. Sum is normalized at runtime, so

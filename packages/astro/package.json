@@ -1,7 +1,7 @@
 {
-  "name": "@contentpilot/astro",
+  "name": "@seopilot/astro",
   "version": "0.0.0",
-  "description": "Astro integration for ContentPilot",
+  "description": "Astro integration for SeoPilot",
   "type": "module",
   "license": "MIT",
   "author": "Masoudei <masoudei@users.noreply.github.com>",
@@ -34,11 +34,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@contentpilot/core": "workspace:*",
-    "@contentpilot/engine": "workspace:*",
-    "@contentpilot/parser": "workspace:*",
-    "@contentpilot/rules": "workspace:*",
-    "@contentpilot/ui": "workspace:*"
+    "@seopilot/core": "workspace:*",
+    "@seopilot/engine": "workspace:*",
+    "@seopilot/parser": "workspace:*",
+    "@seopilot/rules": "workspace:*",
+    "@seopilot/ui": "workspace:*"
   },
   "peerDependencies": {
     "astro": ">=4.0.0"

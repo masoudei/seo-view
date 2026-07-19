@@ -1,5 +1,5 @@
 import { defineComponent, h, type PropType } from "vue";
-import type { AnalysisReport, AiSuggestion, RuleResult } from "@contentpilot/core";
+import type { AnalysisReport, AiSuggestion, RuleResult } from "@seopilot/core";
 import {
   computeScoreRing,
   groupBySeverity,
@@ -9,12 +9,12 @@ import {
   scoreRing as ringStyles,
   issueList,
   suggestions as sugStyles,
-} from "@contentpilot/ui";
+} from "@seopilot/ui";
 
 /* ─── ScoreRing ─────────────────────────────────────────── */
 
 export const ScoreRing = defineComponent({
-  name: "ContentPilotScoreRing",
+  name: "SeoPilotScoreRing",
   props: {
     score: { type: Number, required: true },
     size: { type: Number, default: 120 },
@@ -80,7 +80,7 @@ export const ScoreRing = defineComponent({
 /* ─── IssueList ─────────────────────────────────────────── */
 
 export const IssueList = defineComponent({
-  name: "ContentPilotIssueList",
+  name: "SeoPilotIssueList",
   props: {
     results: { type: Array as PropType<readonly RuleResult[]>, required: true },
   },
@@ -135,7 +135,7 @@ export const IssueList = defineComponent({
 /* ─── SuggestionsPanel ──────────────────────────────────── */
 
 export const SuggestionsPanel = defineComponent({
-  name: "ContentPilotSuggestionsPanel",
+  name: "SeoPilotSuggestionsPanel",
   props: {
     suggestions: { type: Array as PropType<AiSuggestion[]>, required: true },
   },
@@ -170,7 +170,7 @@ export const SuggestionsPanel = defineComponent({
 /* ─── Sidebar (composed) ────────────────────────────────── */
 
 export const Sidebar = defineComponent({
-  name: "ContentPilotSidebar",
+  name: "SeoPilotSidebar",
   props: {
     report: { type: Object as PropType<AnalysisReport>, required: true },
     suggestions: { type: Array as PropType<AiSuggestion[]>, default: () => [] },
@@ -178,7 +178,7 @@ export const Sidebar = defineComponent({
   setup(props) {
     return () =>
       h("div", { style: sidebar.container }, [
-        h("div", { style: sidebar.header }, "ContentPilot"),
+        h("div", { style: sidebar.header }, "SeoPilot"),
         h(ScoreRing, { score: props.report.score, size: 100, strokeWidth: 6 }),
         h("div", { style: sidebar.section }, [
           h("div", { style: sidebar.sectionTitle }, "Issues"),

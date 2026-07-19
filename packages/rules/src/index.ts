@@ -1,4 +1,4 @@
-import type { Rule } from "@contentpilot/core";
+import type { Rule } from "@seopilot/core";
 import { metadataRules } from "./metadata.js";
 import { headingsRules } from "./headings.js";
 import { imagesRules } from "./images.js";

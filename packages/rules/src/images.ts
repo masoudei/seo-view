@@ -1,5 +1,5 @@
-import type { Rule, RuleResult } from "@contentpilot/core";
-import { defineRule } from "@contentpilot/core";
+import type { Rule, RuleResult } from "@seopilot/core";
+import { defineRule } from "@seopilot/core";
 
 export const altTextRule: Rule = defineRule({
   id: "images/alt-text",

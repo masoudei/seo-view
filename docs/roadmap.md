@@ -36,7 +36,7 @@
 
 ## Milestone 6 — Sidebar UI ✅
 
-- [x] `@contentpilot/ui` — framework-agnostic score ring math, issue grouping, severity icons, design tokens
+- [x] `@seopilot/ui` — framework-agnostic score ring math, issue grouping, severity icons, design tokens
 - [x] Score ring component
 - [x] Issue list with severity icons
 - [x] Suggestions panel
@@ -44,9 +44,9 @@
 
 ## Milestone 7 — Framework adapters ✅
 
-- [x] `@contentpilot/nuxt` — Nuxt 4 module + Vue components + `useContentPilot` composable
-- [x] `@contentpilot/next` — Next.js 16 integration + React components + `withContentPilot` config
-- [x] `@contentpilot/astro` — Astro 7 integration + `.astro` components
+- [x] `@seopilot/nuxt` — Nuxt 4 module + Vue components + `useSeoPilot` composable
+- [x] `@seopilot/next` — Next.js 16 integration + React components + `withSeoPilot` config
+- [x] `@seopilot/astro` — Astro 7 integration + `.astro` components
 
 ## Milestone 8 — AI providers
 

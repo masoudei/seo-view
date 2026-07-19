@@ -2,7 +2,7 @@
 
 ## Project
 
-ContentPilot
+SeoPilot
 
 Modern SEO & Content Intelligence for Nuxt, Next.js and Static Sites.
 

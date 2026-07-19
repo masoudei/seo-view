@@ -1,5 +1,5 @@
-import type { Rule, RuleResult } from "@contentpilot/core";
-import { defineRule } from "@contentpilot/core";
+import type { Rule, RuleResult } from "@seopilot/core";
+import { defineRule } from "@seopilot/core";
 
 const TITLE_MIN = 30;
 const TITLE_MAX = 60;

@@ -1,7 +1,7 @@
 {
-  "name": "@contentpilot/parser",
+  "name": "@seopilot/parser",
   "version": "0.0.0",
-  "description": "Framework-neutral content parsers for ContentPilot",
+  "description": "Framework-neutral content parsers for SeoPilot",
   "type": "module",
   "license": "MIT",
   "author": "Masoudei <masoudei@users.noreply.github.com>",
@@ -30,7 +30,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@contentpilot/core": "workspace:*"
+    "@seopilot/core": "workspace:*"
   },
   "devDependencies": {
     "tsup": "^8.3.0",

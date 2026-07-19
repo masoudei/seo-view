@@ -1,6 +1,6 @@
 import { defineComponent, h, onMounted, ref, type VNode, nextTick } from "vue";
-import type { RuleResult } from "@contentpilot/core";
-import { useContentPilot } from "./composable.js";
+import type { RuleResult } from "@seopilot/core";
+import { useSeoPilot } from "./composable.js";
 import { ScoreRing, IssueList } from "./components.js";
 
 type Style = Record<string, string | number>;
@@ -83,10 +83,10 @@ function copy(text: string) {
   navigator.clipboard?.writeText(text).catch(() => {});
 }
 
-export const ContentPilotDevtools = defineComponent({
-  name: "ContentPilotDevtools",
+export const SeoPilotDevtools = defineComponent({
+  name: "SeoPilotDevtools",
   setup() {
-    const { report, analyze } = useContentPilot();
+    const { report, analyze } = useSeoPilot();
     const open = ref(false);
     const loading = ref(true);
 
@@ -133,7 +133,7 @@ export const ContentPilotDevtools = defineComponent({
             onClick: () => {
               open.value = !open.value;
             },
-            title: open.value ? "Close ContentPilot" : "Open ContentPilot",
+            title: open.value ? "Close SeoPilot" : "Open SeoPilot",
           },
           open.value ? "+" : "CP",
         ),
@@ -167,7 +167,7 @@ export const ContentPilotDevtools = defineComponent({
                     background: "#22c55e",
                   },
                 }),
-                "ContentPilot",
+                "SeoPilot",
               ],
             ),
             h("div", { style: { display: "flex", gap: "4px" } }, [

@@ -1,7 +1,7 @@
-import type { AnalysisReport, AnalyzeOptions, SourceFormat } from "@contentpilot/core";
-import { createEngine } from "@contentpilot/engine";
-import { allRules } from "@contentpilot/rules";
-import { parse } from "@contentpilot/parser";
+import type { AnalysisReport, AnalyzeOptions, SourceFormat } from "@seopilot/core";
+import { createEngine } from "@seopilot/engine";
+import { allRules } from "@seopilot/rules";
+import { parse } from "@seopilot/parser";
 
 const engine = createEngine(allRules);
 

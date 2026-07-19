@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { RuleResult } from "@contentpilot/core";
+import type { RuleResult } from "@seopilot/core";
 import { getSeverityIcon, groupBySeverity, summaryLine } from "./issues.js";
 
 describe("getSeverityIcon", () => {

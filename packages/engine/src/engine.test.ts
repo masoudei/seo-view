@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ParsedDocument, Rule } from "@contentpilot/core";
-import { defineRule } from "@contentpilot/core";
+import type { ParsedDocument, Rule } from "@seopilot/core";
+import { defineRule } from "@seopilot/core";
 import { createEngine } from "./engine.js";
 import { clampScore, isScored, overallScore } from "./scoring.js";
 

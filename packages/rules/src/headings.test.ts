@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ParsedDocument } from "@contentpilot/core";
+import type { ParsedDocument } from "@seopilot/core";
 import { emptyHeadingRule, headingHierarchyRule, singleH1Rule } from "./headings.js";
 
 function doc(overrides: Partial<ParsedDocument> = {}): ParsedDocument {

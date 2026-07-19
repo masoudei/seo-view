@@ -1,6 +1,6 @@
 ---
-import type { AnalysisReport } from "@contentpilot/core";
-import { TOKENS } from "@contentpilot/ui";
+import type { AnalysisReport } from "@seopilot/core";
+import { TOKENS } from "@seopilot/ui";
 import ScoreRing from "./ScoreRing.astro";
 import IssueList from "./IssueList.astro";
 
@@ -12,7 +12,7 @@ const { report } = Astro.props;
 ---
 
 <div style={`font-family:${TOKENS.font};font-size:${TOKENS.fontSize.base};color:${TOKENS.text};width:320px;background:${TOKENS.bg};border:1px solid ${TOKENS.border};border-radius:${TOKENS.borderRadius};padding:${TOKENS.spacing.lg};box-sizing:border-box`}>
-  <div style={`font-size:${TOKENS.fontSize.lg};font-weight:600;margin-bottom:${TOKENS.spacing.md}`}>ContentPilot</div>
+  <div style={`font-size:${TOKENS.fontSize.lg};font-weight:600;margin-bottom:${TOKENS.spacing.md}`}>SeoPilot</div>
   <ScoreRing score={report.score} size={100} strokeWidth={6} />
   <div style={`margin-top:${TOKENS.spacing.lg}`}>
     <div style={`font-size:${TOKENS.fontSize.sm};font-weight:600;text-transform:uppercase;color:${TOKENS.textSecondary};margin-bottom:${TOKENS.spacing.sm};letter-spacing:0.5px`}>Issues</div>

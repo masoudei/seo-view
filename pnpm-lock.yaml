@@ -44,7 +44,7 @@ importers:
 
   packages/ai:
     dependencies:
-      '@contentpilot/core':
+      '@seopilot/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -57,19 +57,19 @@ importers:
 
   packages/astro:
     dependencies:
-      '@contentpilot/core':
+      '@seopilot/core':
         specifier: workspace:*
         version: link:../core
-      '@contentpilot/engine':
+      '@seopilot/engine':
         specifier: workspace:*
         version: link:../engine
-      '@contentpilot/parser':
+      '@seopilot/parser':
         specifier: workspace:*
         version: link:../parser
-      '@contentpilot/rules':
+      '@seopilot/rules':
         specifier: workspace:*
         version: link:../rules
-      '@contentpilot/ui':
+      '@seopilot/ui':
         specifier: workspace:*
         version: link:../ui
     devDependencies:
@@ -94,7 +94,7 @@ importers:
 
   packages/engine:
     dependencies:
-      '@contentpilot/core':
+      '@seopilot/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -107,19 +107,19 @@ importers:
 
   packages/next:
     dependencies:
-      '@contentpilot/core':
+      '@seopilot/core':
         specifier: workspace:*
         version: link:../core
-      '@contentpilot/engine':
+      '@seopilot/engine':
         specifier: workspace:*
         version: link:../engine
-      '@contentpilot/parser':
+      '@seopilot/parser':
         specifier: workspace:*
         version: link:../parser
-      '@contentpilot/rules':
+      '@seopilot/rules':
         specifier: workspace:*
         version: link:../rules
-      '@contentpilot/ui':
+      '@seopilot/ui':
         specifier: workspace:*
         version: link:../ui
     devDependencies:
@@ -141,19 +141,19 @@ importers:
 
   packages/nuxt:
     dependencies:
-      '@contentpilot/core':
+      '@seopilot/core':
         specifier: workspace:*
         version: link:../core
-      '@contentpilot/engine':
+      '@seopilot/engine':
         specifier: workspace:*
         version: link:../engine
-      '@contentpilot/parser':
+      '@seopilot/parser':
         specifier: workspace:*
         version: link:../parser
-      '@contentpilot/rules':
+      '@seopilot/rules':
         specifier: workspace:*
         version: link:../rules
-      '@contentpilot/ui':
+      '@seopilot/ui':
         specifier: workspace:*
         version: link:../ui
     devDependencies:
@@ -175,7 +175,7 @@ importers:
 
   packages/parser:
     dependencies:
-      '@contentpilot/core':
+      '@seopilot/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -188,7 +188,7 @@ importers:
 
   packages/rules:
     dependencies:
-      '@contentpilot/core':
+      '@seopilot/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -201,7 +201,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@contentpilot/core':
+      '@seopilot/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { useContentPilot } from "./composable";
+import { useSeoPilot } from "./composable";
 
-describe("useContentPilot", () => {
+describe("useSeoPilot", () => {
   it("returns null report before analysis", () => {
-    const { report, score } = useContentPilot();
+    const { report, score } = useSeoPilot();
     expect(report.value).toBeNull();
     expect(score.value).toBe(0);
   });
 
   it("analyzes markdown and populates score", () => {
-    const { analyze, score, report } = useContentPilot();
+    const { analyze, score, report } = useSeoPilot();
     const r = analyze(
       "# Title\n\nNo meta description here, just body text without enough words.",
       "markdown",

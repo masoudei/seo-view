@@ -1,4 +1,4 @@
-import type { ParsedDocument, Parser, SourceFormat } from "@contentpilot/core";
+import type { ParsedDocument, Parser, SourceFormat } from "@seopilot/core";
 import { htmlParser, parseHtml } from "./html.js";
 import { markdownParser, parseMarkdown } from "./markdown.js";
 

@@ -1,3 +1,3 @@
 export { analyzeContent } from "./analyze.js";
-export { withContentPilot } from "./plugin.js";
-export type { ContentPilotNextOptions } from "./plugin.js";
+export { withSeoPilot } from "./plugin.js";
+export type { SeoPilotNextOptions } from "./plugin.js";

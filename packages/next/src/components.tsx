@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { AnalysisReport, AiSuggestion, RuleResult } from "@contentpilot/core";
+import type { AnalysisReport, AiSuggestion, RuleResult } from "@seopilot/core";
 import {
   computeScoreRing,
   groupBySeverity,
@@ -9,7 +9,7 @@ import {
   scoreRing as ringStyles,
   issueList,
   suggestions as sugStyles,
-} from "@contentpilot/ui";
+} from "@seopilot/ui";
 
 type Style = CSSProperties;
 
@@ -143,7 +143,7 @@ export interface SidebarProps {
 export function Sidebar({ report, suggestions = [] }: SidebarProps) {
   return (
     <div style={sidebar.container as Style}>
-      <div style={sidebar.header as Style}>ContentPilot</div>
+      <div style={sidebar.header as Style}>SeoPilot</div>
       <ScoreRing score={report.score} size={100} strokeWidth={6} />
       <div style={sidebar.section as Style}>
         <div style={sidebar.sectionTitle as Style}>Issues</div>

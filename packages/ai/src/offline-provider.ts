@@ -1,4 +1,4 @@
-import type { AiProvider, AiSuggestion, AiSuggestionRequest } from "@contentpilot/core";
+import type { AiProvider, AiSuggestion, AiSuggestionRequest } from "@seopilot/core";
 
 /**
  * Deterministic, dependency-free provider that turns rule findings into

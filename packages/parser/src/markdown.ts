@@ -1,4 +1,4 @@
-import type { HeadingNode, ImageNode, LinkNode, ParsedDocument, Parser } from "@contentpilot/core";
+import type { HeadingNode, ImageNode, LinkNode, ParsedDocument, Parser } from "@seopilot/core";
 import { contentHash } from "./hash.js";
 
 /**

@@ -1,4 +1,4 @@
-import type { RuleResult, Severity } from "@contentpilot/core";
+import type { RuleResult, Severity } from "@seopilot/core";
 
 export interface SeverityIcon {
   readonly icon: string;

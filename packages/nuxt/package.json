@@ -1,7 +1,7 @@
 {
-  "name": "@contentpilot/nuxt",
+  "name": "@seopilot/nuxt",
   "version": "0.0.0",
-  "description": "Nuxt module for ContentPilot",
+  "description": "Nuxt module for SeoPilot",
   "type": "module",
   "license": "MIT",
   "author": "Masoudei <masoudei@users.noreply.github.com>",
@@ -39,11 +39,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@contentpilot/core": "workspace:*",
-    "@contentpilot/engine": "workspace:*",
-    "@contentpilot/parser": "workspace:*",
-    "@contentpilot/rules": "workspace:*",
-    "@contentpilot/ui": "workspace:*"
+    "@seopilot/core": "workspace:*",
+    "@seopilot/engine": "workspace:*",
+    "@seopilot/parser": "workspace:*",
+    "@seopilot/rules": "workspace:*",
+    "@seopilot/ui": "workspace:*"
   },
   "peerDependencies": {
     "@nuxt/kit": "^3.13.0 || ^4.0.0",

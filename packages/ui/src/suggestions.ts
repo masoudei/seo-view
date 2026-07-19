@@ -1,4 +1,4 @@
-import type { AiSuggestion } from "@contentpilot/core";
+import type { AiSuggestion } from "@seopilot/core";
 
 export interface FormattedSuggestion {
   readonly title: string;

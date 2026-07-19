@@ -6,45 +6,45 @@ import {
   defineNuxtModule,
   useLogger,
 } from "@nuxt/kit";
-export { useContentPilot } from "./composable.js";
+export { useSeoPilot } from "./composable.js";
 
-export interface ContentPilotModuleOptions {
+export interface SeoPilotModuleOptions {
   /** Auto-register the sidebar components globally. Default: true. */
   components?: boolean;
-  /** Prefix for registered component names. Default: "ContentPilot". */
+  /** Prefix for registered component names. Default: "SeoPilot". */
   prefix?: string;
   /** Register Nuxt DevTools custom tab. Default: true. */
   devtools?: boolean;
 }
 
-export default defineNuxtModule<ContentPilotModuleOptions>({
+export default defineNuxtModule<SeoPilotModuleOptions>({
   meta: {
-    name: "@contentpilot/nuxt",
-    configKey: "contentpilot",
+    name: "@seopilot/nuxt",
+    configKey: "seopilot",
     compatibility: { nuxt: ">=3.13.0" },
   },
   defaults: {
     components: true,
-    prefix: "ContentPilot",
+    prefix: "SeoPilot",
     devtools: true,
   },
-  async setup(options: ContentPilotModuleOptions, nuxt: Record<string, unknown>) {
+  async setup(options: SeoPilotModuleOptions, nuxt: Record<string, unknown>) {
     const resolver = createResolver(import.meta.url);
     const from = resolver.resolve("./components");
 
     addImports({
-      name: "useContentPilot",
+      name: "useSeoPilot",
       from: resolver.resolve("./composable"),
     });
 
     if (options.components) {
-      const prefix = options.prefix ?? "ContentPilot";
+      const prefix = options.prefix ?? "SeoPilot";
       for (const name of ["ScoreRing", "IssueList", "SuggestionsPanel", "Sidebar"]) {
         addComponent({ name: `${prefix}${name}`, export: name, filePath: from });
       }
       addComponent({
         name: `${prefix}Devtools`,
-        export: "ContentPilotDevtools",
+        export: "SeoPilotDevtools",
         filePath: resolver.resolve("./devtools"),
       });
     }
@@ -52,12 +52,12 @@ export default defineNuxtModule<ContentPilotModuleOptions>({
     // ── Server routes for DevTools API & UI ──
     if (options.devtools) {
       addServerHandler({
-        route: "/__contentpilot/report",
-        handler: resolver.resolve("../src/runtime/server/routes/__contentpilot/report.get.mjs"),
+        route: "/__seopilot/report",
+        handler: resolver.resolve("../src/runtime/server/routes/__seopilot/report.get.mjs"),
       });
       addServerHandler({
-        route: "/__contentpilot/devtools",
-        handler: resolver.resolve("../src/runtime/server/routes/__contentpilot/devtools.get.mjs"),
+        route: "/__seopilot/devtools",
+        handler: resolver.resolve("../src/runtime/server/routes/__seopilot/devtools.get.mjs"),
       });
     }
 
@@ -65,24 +65,24 @@ export default defineNuxtModule<ContentPilotModuleOptions>({
     if (options.devtools) {
       try {
         const { addCustomTab } = await import("@nuxt/devtools-kit");
-        const logger = useLogger("@contentpilot/nuxt");
+        const logger = useLogger("@seopilot/nuxt");
 
         addCustomTab(
           {
-            name: "contentpilot",
-            title: "ContentPilot",
+            name: "seopilot",
+            title: "SeoPilot",
             icon: "carbon:idea",
             category: "modules",
             view: {
               type: "iframe",
-              src: "/__contentpilot/devtools",
+              src: "/__seopilot/devtools",
               persistent: false,
             },
           },
           nuxt,
         );
 
-        logger.info("ContentPilot DevTools tab registered");
+        logger.info("SeoPilot DevTools tab registered");
       } catch {
         // @nuxt/devtools-kit is optional; silently skip if missing
       }

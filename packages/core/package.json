@@ -1,7 +1,7 @@
 {
-  "name": "@contentpilot/core",
+  "name": "@seopilot/core",
   "version": "0.0.0",
-  "description": "Shared types and interfaces for ContentPilot",
+  "description": "Shared types and interfaces for SeoPilot",
   "type": "module",
   "license": "MIT",
   "author": "Masoudei <masoudei@users.noreply.github.com>",

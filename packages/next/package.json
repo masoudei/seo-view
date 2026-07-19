@@ -1,7 +1,7 @@
 {
-  "name": "@contentpilot/next",
+  "name": "@seopilot/next",
   "version": "0.0.0",
-  "description": "Next.js integration for ContentPilot",
+  "description": "Next.js integration for SeoPilot",
   "type": "module",
   "license": "MIT",
   "author": "Masoudei <masoudei@users.noreply.github.com>",
@@ -34,11 +34,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@contentpilot/core": "workspace:*",
-    "@contentpilot/engine": "workspace:*",
-    "@contentpilot/parser": "workspace:*",
-    "@contentpilot/rules": "workspace:*",
-    "@contentpilot/ui": "workspace:*"
+    "@seopilot/core": "workspace:*",
+    "@seopilot/engine": "workspace:*",
+    "@seopilot/parser": "workspace:*",
+    "@seopilot/rules": "workspace:*",
+    "@seopilot/ui": "workspace:*"
   },
   "peerDependencies": {
     "next": ">=14.0.0",

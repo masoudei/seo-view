@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ParsedDocument } from "@contentpilot/core";
+import type { ParsedDocument } from "@seopilot/core";
 import { altTextRule, emptyAltRule, imageDimensionsRule, lazyLoadingRule } from "./images.js";
 
 function doc(overrides: Partial<ParsedDocument> = {}): ParsedDocument {

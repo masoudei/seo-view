@@ -1,12 +1,12 @@
 import { computed, ref, type Ref } from "vue";
-import type { AnalysisReport, AnalyzeOptions, SourceFormat } from "@contentpilot/core";
-import { createEngine } from "@contentpilot/engine";
-import { allRules } from "@contentpilot/rules";
-import { parse } from "@contentpilot/parser";
+import type { AnalysisReport, AnalyzeOptions, SourceFormat } from "@seopilot/core";
+import { createEngine } from "@seopilot/engine";
+import { allRules } from "@seopilot/rules";
+import { parse } from "@seopilot/parser";
 
 const engine = createEngine(allRules);
 
-export interface UseContentPilot {
+export interface UseSeoPilot {
   readonly report: Ref<AnalysisReport | null>;
   readonly score: Ref<number>;
   analyze: (source: string, format: SourceFormat, options?: AnalyzeOptions) => AnalysisReport;
@@ -17,7 +17,7 @@ export interface UseContentPilot {
  * imported directly; this only adds Vue reactivity, so the same logic runs in
  * the CLI, tests, and other adapters unchanged.
  */
-export function useContentPilot(): UseContentPilot {
+export function useSeoPilot(): UseSeoPilot {
   const report = ref<AnalysisReport | null>(null);
   const score = computed(() => report.value?.score ?? 0);
 

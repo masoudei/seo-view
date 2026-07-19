@@ -1,5 +1,5 @@
-import type { Rule, RuleResult } from "@contentpilot/core";
-import { defineRule } from "@contentpilot/core";
+import type { Rule, RuleResult } from "@seopilot/core";
+import { defineRule } from "@seopilot/core";
 import { keywordDensity, words } from "./text.js";
 
 const DENSITY_MIN = 0.005;

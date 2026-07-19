@@ -6,7 +6,7 @@ import type {
   Rule,
   RuleContext,
   RuleResult,
-} from "@contentpilot/core";
+} from "@seopilot/core";
 import { overallScore, scoreByCategory } from "./scoring.js";
 
 const now = (): number => {
@@ -17,7 +17,7 @@ const now = (): number => {
   return perf ? perf.now() : Date.now();
 };
 
-class ContentPilotEngine implements Engine {
+class SeoPilotEngine implements Engine {
   readonly rules: readonly Rule[];
   /** Memoized reports keyed by document hash + options signature. */
   private readonly cache = new Map<string, AnalysisReport>();
@@ -27,7 +27,7 @@ class ContentPilotEngine implements Engine {
   }
 
   use(...rules: Rule[]): Engine {
-    return new ContentPilotEngine([...this.rules, ...rules]);
+    return new SeoPilotEngine([...this.rules, ...rules]);
   }
 
   analyze(document: ParsedDocument, options: AnalyzeOptions = {}): AnalysisReport {
@@ -74,5 +74,5 @@ class ContentPilotEngine implements Engine {
 }
 
 export function createEngine(rules: readonly Rule[] = []): Engine {
-  return new ContentPilotEngine(rules);
+  return new SeoPilotEngine(rules);
 }

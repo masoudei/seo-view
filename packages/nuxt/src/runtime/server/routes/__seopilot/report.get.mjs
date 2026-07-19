@@ -1,7 +1,7 @@
 import { defineEventHandler, getQuery, setHeader } from "h3";
-import { createEngine } from "@contentpilot/engine";
-import { allRules } from "@contentpilot/rules";
-import { parse } from "@contentpilot/parser";
+import { createEngine } from "@seopilot/engine";
+import { allRules } from "@seopilot/rules";
+import { parse } from "@seopilot/parser";
 
 const engine = createEngine(allRules);
 
@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
 
   try {
     const res = await fetch(url, {
-      headers: { "User-Agent": "ContentPilot/1.0" },
+      headers: { "User-Agent": "SeoPilot/1.0" },
     });
     if (!res.ok) return { error: "HTTP " + res.status };
 

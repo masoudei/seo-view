@@ -5,7 +5,7 @@ import type {
   LinkNode,
   ParsedDocument,
   Parser,
-} from "@contentpilot/core";
+} from "@seopilot/core";
 import { contentHash } from "./hash.js";
 
 /**

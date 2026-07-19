@@ -1,4 +1,4 @@
-You are the lead engineer building ContentPilot.
+You are the lead engineer building SeoPilot.
 
 Goal:
 

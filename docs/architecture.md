@@ -12,14 +12,14 @@ Source → Parser → ParsedDocument → Rules Engine → AnalysisReport → UI
 
 Each package has a single responsibility:
 
-- **@contentpilot/core** — Shared types, interfaces, and contracts.
-- **@contentpilot/parser** — Converts raw source (HTML, Markdown, MDX, Vue SFC, JSX) into a framework-neutral `ParsedDocument`.
-- **@contentpilot/rules** — Isolated, pure-function rules returning findings.
-- **@contentpilot/engine** — Executes rules, computes per-category and overall scores, memoizes results.
-- **@contentpilot/ai** — Provider abstraction for LLM suggestions (offline default, OpenAI/Anthropic drops in).
-- **@contentpilot/ui** — Reusable sidebar, score ring, issue list.
-- **@contentpilot/nuxt** — Nuxt module adapter.
-- **@contentpilot/next** — Next.js plugin adapter.
+- **@seopilot/core** — Shared types, interfaces, and contracts.
+- **@seopilot/parser** — Converts raw source (HTML, Markdown, MDX, Vue SFC, JSX) into a framework-neutral `ParsedDocument`.
+- **@seopilot/rules** — Isolated, pure-function rules returning findings.
+- **@seopilot/engine** — Executes rules, computes per-category and overall scores, memoizes results.
+- **@seopilot/ai** — Provider abstraction for LLM suggestions (offline default, OpenAI/Anthropic drops in).
+- **@seopilot/ui** — Reusable sidebar, score ring, issue list.
+- **@seopilot/nuxt** — Nuxt module adapter.
+- **@seopilot/next** — Next.js plugin adapter.
 
 ## Key Principles
 
@@ -35,18 +35,18 @@ Adapters map the framework-neutral packages onto a specific framework. They stay
 
 | Package               | Framework     | What it provides                                                                                       |
 | --------------------- | ------------- | ------------------------------------------------------------------------------------------------------ |
-| `@contentpilot/ui`    | any           | Score ring math, issue grouping, severity icons, design tokens (zero-dep, pure TS)                     |
-| `@contentpilot/nuxt`  | Nuxt 3/4      | Nuxt module (auto-registers `ContentPilot*` components), Vue components, `useContentPilot` composable  |
-| `@contentpilot/next`  | Next.js 14/16 | `analyzeContent()` (server), React components, `withContentPilot()` config wrapper                     |
-| `@contentpilot/astro` | Astro 4/7     | `astro:config:setup` integration, `analyzeContent()` (build-time), server-rendered `.astro` components |
+| `@seopilot/ui`    | any           | Score ring math, issue grouping, severity icons, design tokens (zero-dep, pure TS)                     |
+| `@seopilot/nuxt`  | Nuxt 3/4      | Nuxt module (auto-registers `SeoPilot*` components), Vue components, `useSeoPilot` composable  |
+| `@seopilot/next`  | Next.js 14/16 | `analyzeContent()` (server), React components, `withSeoPilot()` config wrapper                     |
+| `@seopilot/astro` | Astro 4/7     | `astro:config:setup` integration, `analyzeContent()` (build-time), server-rendered `.astro` components |
 
 ## Usage
 
 ```ts
 // Framework-neutral analysis (runs anywhere)
-import { createEngine } from "@contentpilot/engine";
-import { allRules } from "@contentpilot/rules";
-import { parse } from "@contentpilot/parser";
+import { createEngine } from "@seopilot/engine";
+import { allRules } from "@seopilot/rules";
+import { parse } from "@seopilot/parser";
 
 const report = createEngine(allRules).analyze(parse(source, "markdown"));
 ```
@@ -54,18 +54,18 @@ const report = createEngine(allRules).analyze(parse(source, "markdown"));
 ```vue
 <!-- Nuxt -->
 <script setup>
-const { report, analyze } = useContentPilot();
+const { report, analyze } = useSeoPilot();
 analyze(markdown, "markdown");
 </script>
 <template>
-  <ContentPilotSidebar :report="report" />
+  <SeoPilotSidebar :report="report" />
 </template>
 ```
 
 ```tsx
 // Next.js (Server Component)
-import { analyzeContent } from "@contentpilot/next";
-import { Sidebar } from "@contentpilot/next/components";
+import { analyzeContent } from "@seopilot/next";
+import { Sidebar } from "@seopilot/next/components";
 const report = analyzeContent(markdown, "markdown");
 export default () => <Sidebar report={report} />;
 ```

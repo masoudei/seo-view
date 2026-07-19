@@ -12,7 +12,7 @@ describe("analyzeContent (astro)", () => {
 describe("contentPilot integration", () => {
   it("exposes a config-setup hook", async () => {
     const integration = (await import("./integration")).contentPilot();
-    expect(integration.name).toBe("@contentpilot/astro");
+    expect(integration.name).toBe("@seopilot/astro");
     expect(typeof integration.hooks["astro:config:setup"]).toBe("function");
   });
 });
